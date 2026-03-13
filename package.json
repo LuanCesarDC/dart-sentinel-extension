@@ -3,7 +3,7 @@
   "displayName": "Dart Sentinel",
   "description": "Static analysis dashboard for Dart/Flutter — shows issues in the Problems tab and provides a visual dashboard.",
   "version": "0.0.1",
-  "publisher": "dart-sentinel",
+  "publisher": "LuanCesar",
   "license": "MIT",
   "repository": {
     "type": "git",

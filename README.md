@@ -1,71 +1,41 @@
-# dart-sentinel README
+# Dart Sentinel — VS Code Extension
 
-This is the README for your extension "dart-sentinel". After writing up a brief description, we recommend including the following sections.
+Static analysis, metrics, and architecture enforcement for Dart/Flutter projects — right inside VS Code.
+
+This extension integrates with [dart_sentinel](https://github.com/LuanCesarDC/dart-sentinel) to display analysis results in the **Problems** tab and provides a visual **dashboard** with health scores, rule breakdowns, and top offending files.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
-
-For example if there is an image subfolder under your extension project workspace:
-
-\!\[feature X\]\(images/feature-x.png\)
-
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+- **Problems tab integration** — Issues from `dart_sentinel` appear as native VS Code diagnostics (errors, warnings, info)
+- **Visual dashboard** — Health score, severity breakdown, issues-by-rule table, and worst-files ranking
+- **Status bar indicator** — Quick glance at error/warning counts; click to open the dashboard
+- **Auto-load reports** — Automatically picks up `.dart_sentinel/report.json` when it changes
+- **Run analysis from VS Code** — Trigger `dart run dart_sentinel` directly from the editor
 
 ## Requirements
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+- [dart_sentinel](https://github.com/LuanCesarDC/dart-sentinel) added as a dev dependency in your Dart/Flutter project
+- Dart SDK installed and available in your PATH
 
 ## Extension Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+| Setting | Default | Description |
+|---|---|---|
+| `dartSentinel.autoAnalyze` | `true` | Automatically load diagnostics when `report.json` is found or updated |
+| `dartSentinel.reportPath` | `.dart_sentinel/report.json` | Path to the analysis report file, relative to workspace root |
+| `dartSentinel.analyzeOnSave` | `false` | Run analysis automatically when a Dart file is saved |
+| `dartSentinel.category` | `all` | Which rule category to run by default (`all`, `arch`, `dead`, `metrics`, `lint`) |
 
-For example:
+## Commands
 
-This extension contributes the following settings:
-
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
-
-## Known Issues
-
-Calling out known issues can help limit users opening duplicate issues against your extension.
+| Command | Description |
+|---|---|
+| **Dart Sentinel: Run Analysis** | Runs `dart run dart_sentinel` in the integrated terminal |
+| **Dart Sentinel: Open Dashboard** | Opens the visual dashboard panel |
+| **Dart Sentinel: Clear Diagnostics** | Clears all diagnostics from the Problems tab |
 
 ## Release Notes
 
-Users appreciate release notes as you update your extension.
+### 0.0.1
 
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+Initial release.
